@@ -221,32 +221,6 @@
       margin: 1.4rem 0;
     }
 
-    /* Owner 3D Floating Speech Bubble */
-    #owner-speech-bubble {
-      position: absolute;
-      transform: translate(-50%, -100%);
-      pointer-events: auto;
-      cursor: pointer;
-      z-index: 15;
-      transition: opacity 0.25s ease, transform 0.2s ease;
-    }
-    #owner-speech-bubble:hover {
-      transform: translate(-50%, -106%) scale(1.03);
-    }
-    #owner-speech-bubble::after {
-      content: '';
-      position: absolute;
-      left: 50%;
-      bottom: -7px;
-      transform: translateX(-50%);
-      border-width: 7px 7px 0 7px;
-      border-style: solid;
-      border-color: rgba(252, 248, 242, 0.92) transparent transparent transparent;
-    }
-    .theme-night #owner-speech-bubble::after {
-      border-color: rgba(28, 25, 23, 0.92) transparent transparent transparent;
-    }
-
     /* RWD & Touch Utilities */
     .no-scrollbar::-webkit-scrollbar {
       display: none;
@@ -357,17 +331,6 @@
 
   <!-- 3D Projected Spatial Labels Layer -->
   <div id="labels-layer" class="fixed inset-0 pointer-events-none z-10 overflow-hidden"></div>
-
-  <!-- Owner Avatar 3D Speech Bubble (Visible to Visitors) -->
-  <div id="owner-bubble-layer" class="fixed inset-0 pointer-events-none z-15 overflow-hidden">
-    <button id="owner-speech-bubble" class="hidden glass-warm rounded-2xl px-3 py-2 max-w-[220px] sm:max-w-[260px] text-left shadow-xl border border-amber-500/45">
-      <div class="flex items-center gap-1.5 mb-0.5">
-        <span class="px-1.5 py-0.5 rounded-full bg-amber-600 text-white text-[9px] font-bold">👑 主人</span>
-        <span id="owner-bubble-name" class="text-[11px] font-bold text-walnut-900 truncate">森嶼主人</span>
-      </div>
-      <p id="owner-bubble-text" class="text-[11px] text-walnut-800 leading-snug line-clamp-2"></p>
-    </button>
-  </div>
 
   <!-- Top-Left HUD: Brand, Search & Stats (RWD Compact on Mobile) -->
   <header class="fixed safe-top left-3 sm:left-4 z-20 flex flex-col gap-2 max-w-[calc(100vw-8.5rem)] sm:max-w-xs sm:w-full pointer-events-none">
@@ -1138,18 +1101,6 @@
           </div>
         </div>
 
-        <!-- Owner Avatar Welcome Dialogue Settings -->
-        <div class="rounded-2xl bg-white/70 border border-walnut-200 p-3.5 space-y-2">
-          <div class="flex items-center justify-between">
-            <label class="text-xs font-bold text-walnut-900">💬 主人角色歡迎訪客對話</label>
-            <span class="text-[10px] text-walnut-600">訪客來訪時自動顯示</span>
-          </div>
-          <textarea id="admin-welcome-msg-input" rows="2" maxlength="140" placeholder="輸入想對來訪訪客說的歡迎詞..." class="w-full px-3 py-2 rounded-xl bg-white/85 border border-walnut-200 text-xs leading-relaxed focus:outline-none focus:ring-2 focus:ring-amber-500/50 resize-none"></textarea>
-          <button id="save-owner-welcome-btn" class="w-full py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-medium shadow-sm transition">
-            💾 儲存歡迎詞與目前所在位置
-          </button>
-        </div>
-
         <div class="space-y-2">
           <button id="auth-preview-visitor-btn" class="w-full py-2.5 px-4 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 text-walnut-900 text-xs font-medium transition flex items-center justify-center gap-2">
             <span>👁️</span><span id="auth-preview-visitor-text">切換預覽訪客視角</span>
@@ -1198,33 +1149,6 @@
     </div>
   </div>
 
-  <!-- MODAL 9: OWNER WELCOME DIALOGUE (訪客與主人角色對話視窗) -->
-  <div id="owner-dialogue-modal" class="hidden fixed inset-0 z-45 flex items-center justify-center p-4 bg-black/35 backdrop-blur-sm">
-    <div class="glass-warm rounded-3xl w-full max-w-md p-5 space-y-4 shadow-2xl border border-amber-500/40">
-      <div class="flex items-center justify-between">
-        <div class="flex items-center gap-3">
-          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-amber-600 to-walnut-700 text-white text-xl flex items-center justify-center shadow-md shrink-0">👑</div>
-          <div>
-            <div class="flex items-center gap-1.5">
-              <h3 id="od-owner-name" class="font-serif font-bold text-base text-walnut-900">森嶼主人</h3>
-              <span class="px-2 py-0.5 rounded-full bg-amber-600 text-white text-[10px] font-semibold">莊園主人</span>
-            </div>
-            <p class="text-[11px] text-walnut-600">主人目前停留於上次離開前的位置</p>
-          </div>
-        </div>
-        <button id="close-owner-dialogue" class="w-8 h-8 rounded-full flex items-center justify-center text-walnut-600 hover:bg-walnut-200/50">✕</button>
-      </div>
-      <div class="rounded-2xl bg-white/75 border border-walnut-200 p-4 text-sm text-walnut-900 leading-relaxed">
-        <p id="od-welcome-text"></p>
-      </div>
-      <div class="flex flex-wrap items-center justify-end gap-2">
-        <button id="od-go-blog-btn" class="px-3.5 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-medium shadow-sm transition">✍️ 逛逛日常 Blog</button>
-        <button id="od-go-guestbook-btn" class="px-3.5 py-2 rounded-xl bg-walnut-800 hover:bg-walnut-900 text-white text-xs font-medium transition">💬 去留言板打招呼</button>
-        <button id="od-wave-btn" class="px-3.5 py-2 rounded-xl bg-white/75 hover:bg-amber-500/15 border border-walnut-200 text-walnut-800 text-xs font-medium transition">👋 揮手致意</button>
-      </div>
-    </div>
-  </div>
-
   <!-- Toast Notification -->
   <div id="toast" class="fixed bottom-28 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full glass-warm text-xs font-medium text-walnut-900 opacity-0 pointer-events-none transition-all duration-300 translate-y-2 shadow-lg">
     已儲存
@@ -1269,19 +1193,7 @@
       blogs: 'sanctuary_blog_posts_v1',
       auth: 'sanctuary_admin_auth_v1',
       oauthConfig: 'sanctuary_google_oauth_cfg_v1',
-      guestbook: 'sanctuary_guestbook_v1',
-      ownerPose: 'sanctuary_owner_pose_v1'
-    };
-
-    const DEFAULT_OWNER_POSE = {
-      x: 1.0,
-      y: 0.65,
-      z: 2.0,
-      rotY: 0,
-      isSitting: false,
-      sitTarget: null,
-      ownerName: '森嶼主人',
-      welcomeMessage: '歡迎來到我的森嶼莊園！🌿 隨意逛逛書房、泡個檜木湯，也歡迎看看右上角的日常 Blog 或在留言板留個言喔～'
+      guestbook: 'sanctuary_guestbook_v1'
     };
 
     const DEFAULT_GUESTBOOK = [
@@ -1525,9 +1437,6 @@
     let authState = { isAdmin: false, previewAsVisitor: false, email: '', name: '', picture: '', method: '' };
     let oauthConfig = { clientId: '', allowedEmail: '' };
     let guestbookMessages = [];
-    let ownerPose = { ...DEFAULT_OWNER_POSE };
-    let ownerWaveTimer = 0;
-    let lastOwnerPoseSaveTs = 0;
 
     let currentZone = 'overview';
     let currentEditingId = null;
@@ -1603,11 +1512,6 @@
         const parsed = raw ? JSON.parse(raw) : null;
         guestbookMessages = Array.isArray(parsed) ? parsed : JSON.parse(JSON.stringify(DEFAULT_GUESTBOOK));
       } catch (e) { guestbookMessages = JSON.parse(JSON.stringify(DEFAULT_GUESTBOOK)); }
-
-      try {
-        const raw = localStorage.getItem(STORAGE_KEYS.ownerPose);
-        ownerPose = raw ? { ...DEFAULT_OWNER_POSE, ...JSON.parse(raw) } : { ...DEFAULT_OWNER_POSE };
-      } catch (e) { ownerPose = { ...DEFAULT_OWNER_POSE }; }
     }
 
     function syncWorldToCloud() {
@@ -1618,7 +1522,6 @@
         furniture: placedFurnitureData,
         customFuncs: customFunctions,
         pets: petsData,
-        ownerPose,
         updatedAt: Date.now()
       }, { merge: true }).catch((err) => {
         console.warn('Firestore world sync failed:', err);
@@ -1673,21 +1576,6 @@
     }
     function saveGuestbook() {
       try { localStorage.setItem(STORAGE_KEYS.guestbook, JSON.stringify(guestbookMessages)); } catch (e) {}
-    }
-    function saveOwnerPose(syncCloudNow = true) {
-      if (ownerAvatar && ownerAvatar.group) {
-        ownerPose.x = Number(ownerAvatar.x.toFixed(2));
-        ownerPose.y = Number(ownerAvatar.y.toFixed(2));
-        ownerPose.z = Number(ownerAvatar.z.toFixed(2));
-        ownerPose.rotY = Number(ownerAvatar.rotY.toFixed(3));
-        ownerPose.isSitting = Boolean(ownerAvatar.isSitting);
-        ownerPose.sitTarget = ownerAvatar.sitTarget ? { ...ownerAvatar.sitTarget } : null;
-        if (authState.name) ownerPose.ownerName = authState.name;
-      }
-      try { localStorage.setItem(STORAGE_KEYS.ownerPose, JSON.stringify(ownerPose)); } catch (e) {}
-      if (syncCloudNow && isCloudEnabled && fbDb && isAdminActive()) {
-        fbDb.collection('sanctuary').doc('world').set({ ownerPose, updatedAt: Date.now() }, { merge: true }).catch(() => {});
-      }
     }
 
     function showToast(msg) {
@@ -1929,8 +1817,7 @@
       progress: 0, duration: 0.9
     };
 
-    let ownerAvatar = {
-      role: 'owner',
+    let player = {
       group: null,
       leftArm: null, rightArm: null, leftLeg: null, rightLeg: null, head: null, body: null,
       x: 1.0, y: 0.65, z: 2.0,
@@ -1938,16 +1825,6 @@
       isGrounded: true, isSitting: false, sitTarget: null,
       walkPhase: 0, followCamera: false
     };
-    let visitorAvatar = {
-      role: 'visitor',
-      group: null,
-      leftArm: null, rightArm: null, leftLeg: null, rightLeg: null, head: null, body: null,
-      x: 2.5, y: 0.0, z: 8.6,
-      vy: 0, rotY: Math.PI,
-      isGrounded: true, isSitting: false, sitTarget: null,
-      walkPhase: 0, followCamera: false
-    };
-    let player = ownerAvatar;
     const keys = {};
     let nearestInteractable = null;
     const petEntities = [];
@@ -3291,15 +3168,15 @@
     }
 
     // =========================================================================
-    // 10. PLAYABLE 3D OWNER & VISITOR AVATARS + WELCOME DIALOGUE
+    // 10. PLAYABLE 3D PROTAGONIST & INTERACTIONS
     // =========================================================================
-    function createCharacterRig(palette) {
+    function buildProtagonist() {
       const g = new THREE.Group();
       const skin = new THREE.MeshStandardMaterial({ color: 0xf6d5b8, roughness: 0.7 });
-      const sweater = new THREE.MeshStandardMaterial({ color: palette.sweater, roughness: 0.85 });
-      const scarfM = new THREE.MeshStandardMaterial({ color: palette.scarf, roughness: 0.85 });
-      const pants = new THREE.MeshStandardMaterial({ color: palette.pants, roughness: 0.85 });
-      const hair = new THREE.MeshStandardMaterial({ color: palette.hair, roughness: 0.75 });
+      const sweater = new THREE.MeshStandardMaterial({ color: 0xd48c55, roughness: 0.85 });
+      const scarfM = new THREE.MeshStandardMaterial({ color: 0x5b7a59, roughness: 0.85 });
+      const pants = new THREE.MeshStandardMaterial({ color: 0x4a3b32, roughness: 0.85 });
+      const hair = new THREE.MeshStandardMaterial({ color: 0x3b2820, roughness: 0.75 });
       const eyeM = new THREE.MeshBasicMaterial({ color: 0x221814 });
 
       const legGeo = new THREE.BoxGeometry(0.16, 0.48, 0.16);
@@ -3307,12 +3184,6 @@
       const rightLeg = new THREE.Mesh(legGeo, pants); rightLeg.position.set(0.11, 0.24, 0); rightLeg.castShadow = true; g.add(rightLeg);
       const body = new THREE.Mesh(new THREE.BoxGeometry(0.44, 0.52, 0.28), sweater); body.position.y = 0.74; body.castShadow = true; g.add(body);
       const scarf = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.11, 0.32), scarfM); scarf.position.y = 1.02; g.add(scarf);
-
-      if (palette.backpack) {
-        const pack = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.38, 0.16), new THREE.MeshStandardMaterial({ color: 0x9e7041, roughness: 0.85 }));
-        pack.position.set(0, 0.76, -0.2); pack.castShadow = true; g.add(pack);
-      }
-
       const armGeo = new THREE.BoxGeometry(0.13, 0.44, 0.13);
       const leftArm = new THREE.Mesh(armGeo, sweater); leftArm.position.set(-0.30, 0.75, 0); leftArm.castShadow = true; g.add(leftArm);
       const rightArm = new THREE.Mesh(armGeo, sweater); rightArm.position.set(0.30, 0.75, 0); rightArm.castShadow = true; g.add(rightArm);
@@ -3324,138 +3195,9 @@
       [-0.08, 0.08].forEach((ex) => { const eye = new THREE.Mesh(new THREE.BoxGeometry(0.045, 0.055, 0.02), eyeM); eye.position.set(ex, -0.01, 0.185); head.add(eye); });
       g.add(head);
 
-      return { group: g, leftArm, rightArm, leftLeg, rightLeg, head, body };
-    }
-
-    function applyOwnerPoseToRig() {
-      if (!ownerAvatar.group) return;
-      ownerAvatar.x = typeof ownerPose.x === 'number' ? ownerPose.x : 1.0;
-      ownerAvatar.z = typeof ownerPose.z === 'number' ? ownerPose.z : 2.0;
-      ownerAvatar.y = typeof ownerPose.y === 'number' ? ownerPose.y : getFloorHeightAt(ownerAvatar.x, ownerAvatar.z);
-      ownerAvatar.rotY = typeof ownerPose.rotY === 'number' ? ownerPose.rotY : 0;
-      ownerAvatar.isSitting = Boolean(ownerPose.isSitting);
-      ownerAvatar.sitTarget = ownerPose.sitTarget ? { ...ownerPose.sitTarget } : null;
-      if (ownerAvatar.isSitting && ownerAvatar.sitTarget) {
-        ownerAvatar.group.position.set(ownerAvatar.sitTarget.x, ownerAvatar.sitTarget.y - 0.18, ownerAvatar.sitTarget.z);
-        ownerAvatar.group.rotation.y = ownerAvatar.sitTarget.rotY;
-      } else {
-        ownerAvatar.group.position.set(ownerAvatar.x, ownerAvatar.y, ownerAvatar.z);
-        ownerAvatar.group.rotation.y = ownerAvatar.rotY;
-      }
-    }
-
-    function buildProtagonist() {
-      // 1. Owner Avatar (Warm Terracotta Sweater + Forest Scarf)
-      const ownerRig = createCharacterRig({
-        sweater: 0xd48c55, scarf: 0x5b7a59, pants: 0x4a3b32, hair: 0x3b2820, backpack: false
-      });
-      ownerRig.group.userData.isOwnerAvatar = true;
-      ownerRig.group.traverse((c) => { if (c.isMesh) c.userData.isOwnerAvatar = true; });
-      scene.add(ownerRig.group);
-      Object.assign(ownerAvatar, ownerRig);
-      applyOwnerPoseToRig();
-
-      // 2. Visitor Avatar (Teal-Sage Traveler Jacket + Cream Scarf + Backpack)
-      const visitorRig = createCharacterRig({
-        sweater: 0x4d8b8c, scarf: 0xf5efe6, pants: 0x3b4b5c, hair: 0x6b4423, backpack: true
-      });
-      visitorRig.group.position.set(visitorAvatar.x, getFloorHeightAt(visitorAvatar.x, visitorAvatar.z), visitorAvatar.z);
-      visitorRig.group.rotation.y = visitorAvatar.rotY;
-      scene.add(visitorRig.group);
-      Object.assign(visitorAvatar, visitorRig);
-
-      syncActiveAvatarRole(true);
-    }
-
-    function syncActiveAvatarRole(isInitial = false) {
-      if (!ownerAvatar.group || !visitorAvatar.group) return;
-      const admin = isAdminActive();
-      const prevFollow = player ? player.followCamera : false;
-      if (admin) {
-        visitorAvatar.group.visible = false;
-        player = ownerAvatar;
-        player.followCamera = prevFollow;
-      } else {
-        // Freeze owner at last saved position & activate Visitor Avatar
-        applyOwnerPoseToRig();
-        visitorAvatar.group.visible = true;
-        if (isInitial || player === ownerAvatar) {
-          visitorAvatar.x = 2.5;
-          visitorAvatar.z = 8.6;
-          visitorAvatar.y = getFloorHeightAt(2.5, 8.6);
-          visitorAvatar.rotY = Math.PI;
-          visitorAvatar.isSitting = false;
-          visitorAvatar.sitTarget = null;
-          visitorAvatar.group.position.set(visitorAvatar.x, visitorAvatar.y, visitorAvatar.z);
-          visitorAvatar.group.rotation.y = visitorAvatar.rotY;
-          ownerWaveTimer = 4.0;
-          if (!isInitial) showToast('🌿 已切換為訪客角色！主人留在原處歡迎你');
-        }
-        player = visitorAvatar;
-        player.followCamera = prevFollow;
-      }
-      updateOwnerBubbleText();
-    }
-
-    function updateOwnerBubbleText() {
-      const nameEl = document.getElementById('owner-bubble-name');
-      const textEl = document.getElementById('owner-bubble-text');
-      const oName = ownerPose.ownerName || '森嶼主人';
-      const msg = ownerPose.welcomeMessage || DEFAULT_OWNER_POSE.welcomeMessage;
-      if (nameEl) nameEl.textContent = oName;
-      if (textEl) textEl.textContent = msg;
-    }
-
-    function openOwnerDialogueModal() {
-      const oName = ownerPose.ownerName || '森嶼主人';
-      const msg = ownerPose.welcomeMessage || DEFAULT_OWNER_POSE.welcomeMessage;
-      document.getElementById('od-owner-name').textContent = oName;
-      document.getElementById('od-welcome-text').textContent = msg;
-      document.getElementById('owner-dialogue-modal').classList.remove('hidden');
-      ownerWaveTimer = 3.0;
-      spawnHeartParticles(ownerAvatar.x, ownerAvatar.y + 1.0, ownerAvatar.z);
-      AmbientAudio.playChime([523.25, 659.25, 783.99], 0.1);
-    }
-
-    function updateOwnerNpcIdle(dt, elapsed) {
-      if (!ownerAvatar.group || isAdminActive()) return;
-      if (ownerAvatar.isSitting && ownerAvatar.sitTarget) {
-        ownerAvatar.leftLeg.rotation.x = -Math.PI / 2.2;
-        ownerAvatar.rightLeg.rotation.x = -Math.PI / 2.2;
-        ownerAvatar.leftLeg.position.y = 0.34;
-        ownerAvatar.rightLeg.position.y = 0.34;
-        ownerAvatar.group.position.set(ownerAvatar.sitTarget.x, ownerAvatar.sitTarget.y - 0.18, ownerAvatar.sitTarget.z);
-        ownerAvatar.group.rotation.y = ownerAvatar.sitTarget.rotY;
-      } else {
-        ownerAvatar.leftLeg.position.y = 0.24;
-        ownerAvatar.rightLeg.position.y = 0.24;
-        ownerAvatar.leftLeg.rotation.x = 0;
-        ownerAvatar.rightLeg.rotation.x = 0;
-        ownerAvatar.body.position.y = 0.74 + Math.sin(elapsed * 2.2) * 0.015;
-        ownerAvatar.head.position.y = 1.26 + Math.sin(elapsed * 2.2) * 0.015;
-        ownerAvatar.group.position.set(ownerAvatar.x, ownerAvatar.y, ownerAvatar.z);
-        ownerAvatar.group.rotation.y = ownerAvatar.rotY;
-      }
-
-      // Gently wave right arm when visitor approaches or just arrived
-      const distToVisitor = Math.hypot(visitorAvatar.x - ownerAvatar.x, visitorAvatar.z - ownerAvatar.z);
-      if (ownerWaveTimer > 0) ownerWaveTimer -= dt;
-      if (ownerWaveTimer > 0 || distToVisitor < 5.5) {
-        ownerAvatar.rightArm.rotation.z = 2.4 + Math.sin(elapsed * 9) * 0.32;
-        ownerAvatar.rightArm.rotation.x = 0;
-        ownerAvatar.leftArm.rotation.x = ownerAvatar.isSitting ? -0.35 : 0;
-        // Turn head warmly toward visitor
-        const toVis = Math.atan2(visitorAvatar.x - ownerAvatar.x, visitorAvatar.z - ownerAvatar.z) - ownerAvatar.rotY;
-        let rel = toVis;
-        while (rel > Math.PI) rel -= Math.PI * 2;
-        while (rel < -Math.PI) rel += Math.PI * 2;
-        ownerAvatar.head.rotation.y = Math.max(-0.8, Math.min(0.8, rel));
-      } else {
-        ownerAvatar.rightArm.rotation.z *= 0.85;
-        ownerAvatar.rightArm.rotation.x = ownerAvatar.isSitting ? -0.35 : 0;
-        ownerAvatar.leftArm.rotation.x = ownerAvatar.isSitting ? -0.35 : 0;
-        ownerAvatar.head.rotation.y *= 0.9;
-      }
+      g.position.set(player.x, player.y, player.z);
+      scene.add(g);
+      Object.assign(player, { group: g, leftArm, rightArm, leftLeg, rightLeg, head, body });
     }
 
     const touchInput = {
@@ -3524,16 +3266,6 @@
         if (player.y <= floorY) { player.y = floorY; player.vy = 0; player.isGrounded = true; }
         player.group.position.set(player.x, player.y, player.z);
         player.group.rotation.y = player.rotY;
-      }
-
-      if (isAdminActive()) {
-        const nowTs = Date.now();
-        if ((isMoving || player.isSitting !== ownerPose.isSitting) && nowTs - lastOwnerPoseSaveTs > 1200) {
-          lastOwnerPoseSaveTs = nowTs;
-          saveOwnerPose(true);
-        }
-      } else {
-        updateOwnerNpcIdle(dt, elapsed);
       }
 
       if (player.followCamera && !camAnim.active) {
@@ -3629,12 +3361,6 @@
         else if (spec.editableSign) label = `編輯立牌文字`;
         if (label) check(item.x, item.z, label, () => interactWithSandboxItem(item.id));
       });
-
-      // Owner NPC Greeting Interaction (when Visitor approaches Owner)
-      if (!isAdminActive() && ownerAvatar.group) {
-        const oName = ownerPose.ownerName || '森嶼主人';
-        check(ownerAvatar.x, ownerAvatar.z, `💬 與主人「${oName}」打招呼`, () => openOwnerDialogueModal());
-      }
 
       // Pets
       petEntities.forEach((p) => {
@@ -4328,26 +4054,7 @@
       });
     }
 
-    function updateOwnerSpeechBubblePosition() {
-      const bubble = document.getElementById('owner-speech-bubble');
-      if (!bubble || !ownerAvatar.group) return;
-      if (isAdminActive() || isBlogMode) {
-        bubble.classList.add('hidden');
-        return;
-      }
-      const vec = new THREE.Vector3(ownerAvatar.x, ownerAvatar.y + 1.85, ownerAvatar.z);
-      vec.project(camera);
-      if (vec.z > 1) {
-        bubble.classList.add('hidden');
-        return;
-      }
-      bubble.classList.remove('hidden');
-      bubble.style.left = `${(vec.x * 0.5 + 0.5) * window.innerWidth}px`;
-      bubble.style.top = `${(-vec.y * 0.5 + 0.5) * window.innerHeight}px`;
-    }
-
     function updateSpatialLabels() {
-      updateOwnerSpeechBubblePosition();
       const layer = document.getElementById('labels-layer');
       layer.style.display = showLabels ? 'block' : 'none';
       if (!showLabels) return;
@@ -4449,14 +4156,6 @@
         if (isSandboxMode) selectSandboxItem(sid); else interactWithSandboxItem(sid);
         return;
       } else if (isSandboxMode) selectSandboxItem(null);
-
-      if (!isAdminActive() && ownerAvatar.group) {
-        const ownerHits = raycaster.intersectObject(ownerAvatar.group, true);
-        if (ownerHits.length > 0) {
-          openOwnerDialogueModal();
-          return;
-        }
-      }
 
       const petHits = raycaster.intersectObjects(petEntities.map((p) => p.group), true);
       if (petHits.length > 0 && petHits[0].object.userData.petId) {
@@ -5700,11 +5399,6 @@
           if (Array.isArray(d.furniture)) { placedFurnitureData = d.furniture; rebuildAllSandboxFurniture(); }
           if (Array.isArray(d.customFuncs)) { customFunctions = d.customFuncs; renderCustomFunctionsList(); renderDockCustomFuncs(); }
           if (Array.isArray(d.pets)) { petsData = d.pets; rebuildAllPets(); }
-          if (d.ownerPose && !isAdminActive()) {
-            ownerPose = { ...DEFAULT_OWNER_POSE, ...d.ownerPose };
-            applyOwnerPoseToRig();
-            updateOwnerBubbleText();
-          }
         }, (err) => console.warn('World snapshot error:', err));
 
         subscribeCloudBlogs();
@@ -5799,8 +5493,6 @@
       if (blogEditBtn) blogEditBtn.classList.toggle('hidden', !admin);
       if (blogDelBtn) blogDelBtn.classList.toggle('hidden', !admin);
 
-      syncActiveAvatarRole(false);
-
       if (isBlogMode) {
         if (!admin && blogCurrentView === 'editor') showBlogFeed();
         else if (blogCurrentView === 'feed') { renderBlogFilters(); renderBlogFeed(); }
@@ -5827,8 +5519,6 @@
           av.textContent = (authState.name || '👑').slice(0, 1).toUpperCase();
         }
         document.getElementById('auth-preview-visitor-text').textContent = authState.previewAsVisitor ? '👑 切回管理員編輯權限' : '切換預覽訪客視角';
-        const welInp = document.getElementById('admin-welcome-msg-input');
-        if (welInp) welInp.value = ownerPose.welcomeMessage || DEFAULT_OWNER_POSE.welcomeMessage;
       } else {
         loginView.classList.remove('hidden');
         adminView.classList.add('hidden');
@@ -5914,39 +5604,7 @@
         showToast(`已登入管理員：${authState.name} 👑`);
       };
 
-      document.getElementById('save-owner-welcome-btn').onclick = () => {
-        const txt = (document.getElementById('admin-welcome-msg-input').value || '').trim();
-        ownerPose.welcomeMessage = txt || DEFAULT_OWNER_POSE.welcomeMessage;
-        if (authState.name) ownerPose.ownerName = authState.name;
-        saveOwnerPose(true);
-        updateOwnerBubbleText();
-        showToast('已儲存主人歡迎詞與目前所在位置 ✨');
-      };
-
-      document.getElementById('owner-speech-bubble').onclick = () => openOwnerDialogueModal();
-      document.getElementById('close-owner-dialogue').onclick = () => document.getElementById('owner-dialogue-modal').classList.add('hidden');
-      document.getElementById('od-go-blog-btn').onclick = () => {
-        document.getElementById('owner-dialogue-modal').classList.add('hidden');
-        setBlogMode(true);
-      };
-      document.getElementById('od-go-guestbook-btn').onclick = () => {
-        document.getElementById('owner-dialogue-modal').classList.add('hidden');
-        renderGuestbook();
-        document.getElementById('guestbook-modal').classList.remove('hidden');
-      };
-      document.getElementById('od-wave-btn').onclick = () => {
-        document.getElementById('owner-dialogue-modal').classList.add('hidden');
-        ownerWaveTimer = 3.5;
-        spawnHeartParticles(ownerAvatar.x, ownerAvatar.y + 1.0, ownerAvatar.z);
-        showToast(`👋 你向 ${ownerPose.ownerName || '森嶼主人'} 揮手致意！`);
-      };
-
-      window.addEventListener('beforeunload', () => {
-        if (isAdminActive()) saveOwnerPose(true);
-      });
-
       document.getElementById('auth-preview-visitor-btn').onclick = () => {
-        if (isAdminActive()) saveOwnerPose(true);
         authState.previewAsVisitor = !authState.previewAsVisitor;
         if (!isCloudEnabled) saveAuthState();
         applyRolePermissions();
@@ -5957,7 +5615,6 @@
       };
 
       document.getElementById('auth-logout-btn').onclick = () => {
-        if (isAdminActive()) saveOwnerPose(true);
         if (isCloudEnabled && fbAuth) {
           fbAuth.signOut();
         }
